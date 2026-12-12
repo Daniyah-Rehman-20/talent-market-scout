@@ -23,8 +23,12 @@ def world(monkeypatch):
     w = World()
     w.llm_broken, w.calls = set(), {"api": 0, "assess": 0, "analyse": 0}
 
+    w.queries = []
+    w.query = {"what": "Data Analyst", "where": "Bangalore", "country": "in"}
+
     def fake_api(what, where, country, max_days_old=30, page=1, results_per_page=50, attempts=3):
         w.calls["api"] += 1
+        w.queries.append((what, where, country))
         if w.api_error:
             raise w.api_error
         start = (page - 1) * results_per_page
@@ -61,6 +65,10 @@ def world(monkeypatch):
                                          questions=["Can you be more specific?"])
             return RequestAssessment(is_clear=True, role="Data Analyst", location="Bangalore", country="in")
         if schema is SearchPlan:
+            if "Houston" in text:
+                w.query = {"what": "Software Engineer", "where": "Houston, TX", "country": "us"}
+                return SearchPlan(title_variants=["Software Engineer"], where="Houston, TX",
+                                  country="us", max_days_old=30)
             if "Retry number" in text:
                 return SearchPlan(title_variants=["Data Analyst", "Business Analyst"], where="", country="in",
                                   max_days_old=60, rationale="Added an adjacent title.")
@@ -75,7 +83,7 @@ def world(monkeypatch):
             return BatchAnalysis(facts=facts)
         if schema is BriefDraft:
             return BriefDraft(
-                summary="Steady demand.", suggested_title="Data Analyst", lead_skills=["sql", "Python", "Nonexistent"],
+                summary="Steady demand.", suggested_title=w.query["what"], lead_skills=["sql", "Python", "Nonexistent"],
                 insights=[DraftInsight(statement="Demand is steady.", dimension="demand"),
                           DraftInsight(statement="Pay is disclosed in a minority of ads.", dimension="salary"),
                           DraftInsight(statement="SQL leads.", dimension="skills")],
@@ -93,11 +101,11 @@ def world(monkeypatch):
                 if total < target and pages < 12 and json.loads(last.content).get("new_unique", 0) > 0:
                     return AIMessage(content="more", tool_calls=[{
                         "name": "search_jobs", "id": f"p{pages}", "type": "tool_call",
-                        "args": {"what": "Data Analyst", "where": "Bangalore", "country": "in", "page": pages + 1}}])
+                        "args": {**w.query, "page": pages + 1}}])
                 return AIMessage(content="done")
             return AIMessage(content="", tool_calls=[{
                 "name": "search_jobs", "id": "c0", "type": "tool_call",
-                "args": {"what": "Data Analyst", "where": "Bangalore", "country": "in", "page": 1}}])
+                "args": {**w.query, "page": 1}}])
 
     monkeypatch.setattr(tools, "adzuna_search", fake_api)
     monkeypatch.setattr(llm, "structured", fake_structured)

@@ -24,7 +24,7 @@ def main(argv=None):
         role, _, location = a.request.rpartition(",")
     if not (role and location):
         ap.error('give "Role, Location" or --role and --location')
-    req = HiringRequest(role=role, location=location, seniority=a.seniority,
+    req = HiringRequest(role=role.strip(), location=location.strip(), seniority=a.seniority,
                         work_mode=a.work_mode, currency=a.currency)
 
     session = ScoutSession()
@@ -52,9 +52,9 @@ def main(argv=None):
     if a.out:
         out = Path(a.out)
         out.mkdir(parents=True, exist_ok=True)
-        (out / "brief.json").write_text(step.brief.model_dump_json(indent=2))
-        (out / "brief.md").write_text(step.markdown)
-        (out / "questions.json").write_text(json.dumps(asked, indent=2))
+        (out / "brief.json").write_text(step.brief.model_dump_json(indent=2), encoding="utf-8")
+        (out / "brief.md").write_text(step.markdown, encoding="utf-8")
+        (out / "questions.json").write_text(json.dumps(asked, indent=2), encoding="utf-8")
         print(f"Saved to {out}/")
 
 
