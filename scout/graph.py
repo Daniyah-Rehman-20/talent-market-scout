@@ -6,12 +6,14 @@ from . import nodes
 from .state import ScoutState
 
 
-def build_graph(checkpointer=None):
+def build_graph(checkpointer=None, *, rules_only=False):
+    from . import rules
+    engine = rules if rules_only else nodes
     g = StateGraph(ScoutState)
     for name in ("intake", "assess_request", "ask_user", "plan_search", "review_plan", "fetch_agent",
                  "run_tools", "assess_postings", "broaden_search", "aggregate", "write_brief"):
-        g.add_node(name, getattr(nodes, name))
-    g.add_node("analyse_batch", nodes.analyse_batch)
+        g.add_node(name, getattr(engine, name, getattr(nodes, name)))
+    g.add_node("analyse_batch", engine.analyse_batch)
 
     g.add_edge(START, "intake")
     g.add_edge("intake", "assess_request")

@@ -356,7 +356,8 @@ def write_brief(state: ScoutState) -> dict:
                    "clarifications": [q.model_dump() for q in state.get("clarifications", [])],
                    "assumptions": notes.assumptions, "stats": stats.model_dump()}
         try:
-            draft = llm.structured(BriefDraft, [SystemMessage(prompts.BRIEF),
+            from . import rules
+            draft = rules.draft(state) if state["settings"].rules_only else llm.structured(BriefDraft, [SystemMessage(prompts.BRIEF),
                                                 HumanMessage(json.dumps(payload, default=str))])
         except llm.LLMFailure as exc:
             notes.warnings.append(f"Brief writer failed; template brief used and outlook is a placeholder ({exc}).")

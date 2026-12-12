@@ -106,3 +106,26 @@ def test_plan_review_pause_applies_edits(world):
     step = s.resume({"max_days_old": 14})
     assert step.kind == "done"
     assert any("edited the plan" in x for x in step.brief.run_notes.search_log)
+
+def test_live_rules_clarifies_before_fetch_and_resumes(world):
+    session = ScoutSession()
+    step = session.start(req("Engineer", "Texas"), Settings(rules_only=True))
+    assert step.kind == "clarify" and len(step.payload["questions"]) == 2
+    assert world.calls["api"] == 0
+    step = session.resume(["Software Engineer", "Houston, TX"])
+    assert step.kind == "done"
+    assert set(world.queries) == {("Software Engineer", "Houston, TX", "us")}
+    assert step.brief.stats.n_relevant == 100
+    assert world.calls["assess"] == world.calls["analyse"] == 0
+
+
+def test_live_rules_clear_request_and_plan_approval(world):
+    session = ScoutSession()
+    step = session.start(req(), Settings(rules_only=True, require_plan_approval=True))
+    assert step.kind == "plan_review"
+    assert world.calls["api"] == 0
+    step = session.resume({})
+    assert step.kind == "done"
+    assert not step.brief.run_notes.questions_and_answers
+    assert set(world.queries) == {("Data Analyst", "Bangalore", "in")}
+    assert "No LLM used" in step.markdown

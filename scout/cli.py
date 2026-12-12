@@ -17,6 +17,7 @@ def main(argv=None):
     ap.add_argument("--answer", action="append", default=[],
                     help="pre-supplied answers, used in order (repeatable); prompts if they run out")
     ap.add_argument("--out", help="directory to write brief.json, brief.md and questions.json")
+    ap.add_argument("--rules", action="store_true", help="Use live job data without a model")
     a = ap.parse_args(argv)
 
     role, location = a.role, a.location
@@ -28,7 +29,7 @@ def main(argv=None):
                         work_mode=a.work_mode, currency=a.currency)
 
     session = ScoutSession()
-    step = session.start(req, Settings(require_plan_approval=a.approve_plan, target_postings=a.target))
+    step = session.start(req, Settings(rules_only=a.rules, require_plan_approval=a.approve_plan, target_postings=a.target))
     answers = list(a.answer)
     asked = []
     while step.kind != "done":

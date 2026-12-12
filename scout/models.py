@@ -18,6 +18,7 @@ class HiringRequest(BaseModel):
 
 
 class Settings(BaseModel):
+    rules_only: bool = False
     require_plan_approval: bool = False
     target_postings: int = 100
 
