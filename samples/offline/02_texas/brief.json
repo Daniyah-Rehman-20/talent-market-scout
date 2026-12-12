@@ -1,0 +1,127 @@
+{
+  "_source": "Synthetic test data",
+  "role": "Software Engineer",
+  "location": "Houston, TX",
+  "status": "complete",
+  "summary": "Steady demand.",
+  "insights": [
+    {
+      "statement": "Demand is steady.",
+      "dimension": "demand",
+      "confidence": "High",
+      "n_postings": 100
+    },
+    {
+      "statement": "Pay is disclosed in a minority of ads.",
+      "dimension": "salary",
+      "confidence": "High",
+      "n_postings": 40
+    },
+    {
+      "statement": "SQL leads.",
+      "dimension": "skills",
+      "confidence": "High",
+      "n_postings": 100
+    }
+  ],
+  "recommendations": {
+    "suggested_title": "Software Engineer",
+    "salary_band": {
+      "low": 95000.0,
+      "high": 115000.0,
+      "currency": "USD",
+      "period": "annual",
+      "basis": "middle 50% of postings that state pay"
+    },
+    "lead_skills": [
+      "SQL",
+      "Python"
+    ]
+  },
+  "outlook": "Competitive",
+  "outlook_reason": "Demand-side read: many employers, moderate freshness.",
+  "stats": {
+    "n_fetched": 100,
+    "n_relevant": 100,
+    "n_analysed": 100,
+    "analysis_coverage": 1.0,
+    "demand": {
+      "median_age_days": 12.0,
+      "share_last_7d": 0.28,
+      "share_last_30d": 1.0,
+      "top_employers": [
+        {
+          "name": "Company 0",
+          "postings": 3
+        },
+        {
+          "name": "Company 1",
+          "postings": 3
+        },
+        {
+          "name": "Company 2",
+          "postings": 3
+        },
+        {
+          "name": "Company 3",
+          "postings": 3
+        },
+        {
+          "name": "Company 4",
+          "postings": 3
+        }
+      ]
+    },
+    "pay": {
+      "currency": "USD",
+      "period": "annual",
+      "n_with_pay": 40,
+      "disclosure_share": 0.4,
+      "median": 105000.0,
+      "p25": 95000.0,
+      "p75": 115000.0,
+      "n_converted": 0,
+      "n_outliers_dropped": 0,
+      "n_from_description": 0
+    },
+    "skills": {
+      "n_postings_with_skills": 100,
+      "top": [
+        {
+          "name": "SQL",
+          "postings": 100,
+          "share": 1.0
+        },
+        {
+          "name": "PostgreSQL",
+          "postings": 50,
+          "share": 0.5
+        },
+        {
+          "name": "Python",
+          "postings": 50,
+          "share": 0.5
+        }
+      ]
+    }
+  },
+  "run_notes": {
+    "questions_and_answers": [
+      {
+        "question": "Which kind of engineer?",
+        "answer": "Software Engineer"
+      },
+      {
+        "question": "Whole state or one city?",
+        "answer": "Houston, TX"
+      }
+    ],
+    "postings_fetched": 100,
+    "postings_analysed": 100,
+    "duplicates_removed": 0,
+    "search_attempts": 1,
+    "search_log": [],
+    "assumptions": [],
+    "warnings": []
+  }
+}
