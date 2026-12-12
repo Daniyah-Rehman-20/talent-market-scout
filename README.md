@@ -2,6 +2,8 @@
 
 An agent that turns a hiring request such as "Data Analyst, Bangalore" into a short market brief: how much demand there is, what the role pays, which skills to lead the job ad with, a suggested title and salary band, and a hiring outlook. It pulls live postings from the Adzuna API, pauses to ask the user when a request is ambiguous, and writes the brief as JSON and Markdown.
 
+[Download the narrated offline demo (2 min 34 sec)](https://github.com/Daniyah-Rehman-20/talent-market-scout/releases/download/offline-demo-v1/Scout-demo.mp4) · [Architecture and limitations](docs/WRITEUP.md) · [Test outputs](samples/offline)
+
 ## How it works
 
 The agent is a LangGraph `StateGraph` (see `scout/graph.py`, and `docs/graph.md` for the diagram).
@@ -65,3 +67,4 @@ The tests replace the LLM and the jobs API with stubs. They cover routing, pause
 Run `python -m pytest -q` from the repository root. The two CLI tests exercise real graph routing and file export with simulated job and model responses. See [Bangalore](samples/offline/01_bangalore/brief.md) and [Houston](samples/offline/02_texas/brief.md). These fixtures do not establish market conditions. To regenerate them, set SCOUT_EXPORT_FIXTURES=1 before running the tests.
 
 For live runs, set both model names to IDs available to your account and supply credentials in the ignored .env file. Inspect each brief for warnings before use.
+
