@@ -1,6 +1,9 @@
 """Minimal Streamlit UI. Run with: streamlit run app.py
 It handles both pauses: the clarifying questions and the optional plan review."""
 import json
+import os
+
+from scout import config
 
 import streamlit as st
 
@@ -22,8 +25,15 @@ if ss.session is None:
     left, right = st.columns(2)
     left.button("Data Analyst · Bangalore", on_click=example, args=("Data Analyst", "Bangalore"))
     right.button("Engineer · Texas", on_click=example, args=("Engineer", "Texas"))
-    rules = st.radio("Analysis", ["Rules · no model key", "LLM · configured provider"],
-                     horizontal=True).startswith("Rules")
+    provider = config.MODEL.partition(":")[0]
+    key = {"anthropic": "ANTHROPIC_API_KEY", "openai": "OPENAI_API_KEY",
+           "google_genai": "GOOGLE_API_KEY"}.get(provider)
+    if key and not os.getenv(key, "").strip():
+        rules = True
+        st.info("Rules mode is active. Live Adzuna search works without a model key.")
+    else:
+        rules = st.radio("Analysis", ["Rules · no model key", "LLM · configured provider"],
+                         horizontal=True).startswith("Rules")
     with st.form("request"):
         role = st.text_input("Role", key="role")
         location = st.text_input("Location", key="location")
@@ -73,6 +83,19 @@ else:
             st.rerun()
     else:
         stats = step.brief.stats
+        if not stats.n_fetched:
+            warnings = step.brief.run_notes.warnings
+            errors = [w for w in warnings if w.startswith("Jobs API:")]
+            if errors:
+                st.error("The search failed. " + " ".join(errors))
+            elif any("triage" in w.lower() or "planner failed" in w.lower() for w in warnings):
+                st.warning("The model could not plan this search. Retry in rules mode.")
+            else:
+                st.warning("Adzuna returned no listings for this search. Check the title and city.")
+            if st.button("Start over", type="primary"):
+                ss.session = ss.step = None
+                st.rerun()
+            st.stop()
         a, b, c = st.columns(3)
         a.metric("Unique ads", stats.n_fetched)
         b.metric("Relevant ads", stats.n_relevant)

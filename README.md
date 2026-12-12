@@ -55,6 +55,6 @@ The UI defaults to rules mode. The CLI defaults to the model path. Both use the 
 
     python -m pytest -q
 
-The 20 automated tests use simulated responses. The two saved live searches were also checked in the browser. See [the write-up](docs/WRITEUP.md) for observations.
+The 21 automated tests use simulated responses. The two saved live searches were also checked in the browser. See [the write-up](docs/WRITEUP.md) for observations.
 
 A title match can miss related roles. Short snippets hide skills. The rules outlook uses a threshold of 15 competing ads and cannot estimate applicant supply. Confidence labels describe sample coverage. The salary conversion heuristic can misread unusual pay periods. Paused searches are lost when the process exits.

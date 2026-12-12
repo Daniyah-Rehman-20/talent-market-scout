@@ -44,9 +44,11 @@ def assess_request(state: ScoutState) -> dict:
     try:
         a = llm.structured(RequestAssessment, [SystemMessage(prompts.ASSESS), HumanMessage(text)])
     except llm.LLMFailure as exc:
-        # Degrade: trust the request as typed and say so.
-        return {"pending_questions": [], "assumptions": ["Request triage failed; used the request as typed."],
-                "warnings": [str(exc)]}
+        from .rules import assess_request as assess_by_rules
+        result = assess_by_rules(state)
+        result["assumptions"] = ["Model triage failed. Used rules to resolve the request."]
+        result["warnings"] = [str(exc)]
+        return result
 
     country = (a.country or "").lower() or None
     country = country if country in config.ADZUNA_COUNTRIES else None

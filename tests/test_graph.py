@@ -129,3 +129,11 @@ def test_live_rules_clear_request_and_plan_approval(world):
     assert not step.brief.run_notes.questions_and_answers
     assert set(world.queries) == {("Data Analyst", "Bangalore", "in")}
     assert "No LLM used" in step.markdown
+
+
+def test_failed_model_keeps_bangalore_in_india(world):
+    world.llm_broken = {"RequestAssessment", "SearchPlan"}
+    step = ScoutSession().start(req(), Settings(require_plan_approval=True))
+    assert step.kind == "plan_review"
+    assert step.payload["plan"]["country"] == "in"
+    assert step.payload["plan"]["where"] == "Bangalore"
