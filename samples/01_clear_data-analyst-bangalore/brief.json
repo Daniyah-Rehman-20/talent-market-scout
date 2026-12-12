@@ -1,0 +1,142 @@
+{
+  "role": "Data Analyst",
+  "location": "Bangalore",
+  "status": "complete",
+  "summary": "Adzuna returned 62 title matches for Data Analyst in Bangalore.",
+  "insights": [
+    {
+      "statement": "62 of 99 unique ads matched the title words.",
+      "dimension": "demand",
+      "confidence": "High",
+      "n_postings": 62
+    },
+    {
+      "statement": "6 ads had usable pay. Check seniority before using the middle half as a range.",
+      "dimension": "salary",
+      "confidence": "Low",
+      "n_postings": 6
+    },
+    {
+      "statement": "SQL appeared in 6 matching ads.",
+      "dimension": "skills",
+      "confidence": "High",
+      "n_postings": 62
+    }
+  ],
+  "recommendations": {
+    "suggested_title": "Data Analyst",
+    "salary_band": {
+      "low": 1100000.0,
+      "high": 1562500.0,
+      "currency": "INR",
+      "period": "annual",
+      "basis": "middle 50% of postings that state pay"
+    },
+    "lead_skills": [
+      "SQL",
+      "Python",
+      "Power BI",
+      "Databricks",
+      "Azure"
+    ]
+  },
+  "outlook": "Competitive",
+  "outlook_reason": "Using 15 competing listings as a rough threshold. 31% of dated matches were posted in the past week. Applicant supply is unknown.",
+  "stats": {
+    "n_fetched": 99,
+    "n_relevant": 62,
+    "n_analysed": 62,
+    "analysis_coverage": 1.0,
+    "demand": {
+      "median_age_days": 9.2,
+      "share_last_7d": 0.31,
+      "share_last_30d": 1.0,
+      "top_employers": [
+        {
+          "name": "Eurofins GSC IT DC",
+          "postings": 3
+        },
+        {
+          "name": "Smiths Detection",
+          "postings": 2
+        },
+        {
+          "name": "Euromonitor",
+          "postings": 2
+        },
+        {
+          "name": "HyrHub",
+          "postings": 2
+        },
+        {
+          "name": "JPMorganChase",
+          "postings": 2
+        }
+      ]
+    },
+    "pay": {
+      "currency": "INR",
+      "period": "annual",
+      "n_with_pay": 6,
+      "disclosure_share": 0.1,
+      "median": 1275000.0,
+      "p25": 1100000.0,
+      "p75": 1562500.0,
+      "n_converted": 0,
+      "n_outliers_dropped": 0,
+      "n_from_description": 0
+    },
+    "skills": {
+      "n_postings_with_skills": 62,
+      "top": [
+        {
+          "name": "SQL",
+          "postings": 6,
+          "share": 0.1
+        },
+        {
+          "name": "Python",
+          "postings": 3,
+          "share": 0.05
+        },
+        {
+          "name": "Power BI",
+          "postings": 2,
+          "share": 0.03
+        },
+        {
+          "name": "Databricks",
+          "postings": 1,
+          "share": 0.02
+        },
+        {
+          "name": "Azure",
+          "postings": 1,
+          "share": 0.02
+        },
+        {
+          "name": "ETL",
+          "postings": 1,
+          "share": 0.02
+        },
+        {
+          "name": "AWS",
+          "postings": 1,
+          "share": 0.02
+        }
+      ]
+    }
+  },
+  "run_notes": {
+    "questions_and_answers": [],
+    "postings_fetched": 99,
+    "postings_analysed": 62,
+    "duplicates_removed": 1,
+    "search_attempts": 1,
+    "search_log": [],
+    "assumptions": [
+      "Adzuna search using title words and a fixed skill dictionary. No LLM used."
+    ],
+    "warnings": []
+  }
+}

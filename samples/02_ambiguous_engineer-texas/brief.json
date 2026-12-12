@@ -1,0 +1,193 @@
+{
+  "role": "Software Engineer",
+  "location": "Houston, TX",
+  "status": "complete",
+  "summary": "Adzuna returned 86 title matches for Software Engineer in Houston, TX.",
+  "insights": [
+    {
+      "statement": "86 of 95 unique ads matched the title words.",
+      "dimension": "demand",
+      "confidence": "High",
+      "n_postings": 86
+    },
+    {
+      "statement": "10 ads had usable pay. Check seniority before using the middle half as a range.",
+      "dimension": "salary",
+      "confidence": "Medium",
+      "n_postings": 10
+    },
+    {
+      "statement": "Java appeared in 7 matching ads.",
+      "dimension": "skills",
+      "confidence": "High",
+      "n_postings": 86
+    }
+  ],
+  "recommendations": {
+    "suggested_title": "Software Engineer",
+    "salary_band": {
+      "low": 97462.0,
+      "high": 149294.0,
+      "currency": "USD",
+      "period": "annual",
+      "basis": "middle 50% of postings that state pay"
+    },
+    "lead_skills": [
+      "Java",
+      "Python",
+      "C++",
+      "SQL",
+      "CI/CD"
+    ]
+  },
+  "outlook": "Competitive",
+  "outlook_reason": "Using 15 competing listings as a rough threshold. 42% of dated matches were posted in the past week. Applicant supply is unknown.",
+  "stats": {
+    "n_fetched": 95,
+    "n_relevant": 86,
+    "n_analysed": 86,
+    "analysis_coverage": 1.0,
+    "demand": {
+      "median_age_days": 10.3,
+      "share_last_7d": 0.42,
+      "share_last_30d": 0.97,
+      "top_employers": [
+        {
+          "name": "Elastic",
+          "postings": 12
+        },
+        {
+          "name": "JPMorgan Chase",
+          "postings": 8
+        },
+        {
+          "name": "JPMorganChase",
+          "postings": 7
+        },
+        {
+          "name": "Deloitte",
+          "postings": 5
+        },
+        {
+          "name": "Actalent",
+          "postings": 4
+        }
+      ]
+    },
+    "pay": {
+      "currency": "USD",
+      "period": "annual",
+      "n_with_pay": 10,
+      "disclosure_share": 0.12,
+      "median": 135000.0,
+      "p25": 97462.0,
+      "p75": 149294.0,
+      "n_converted": 2,
+      "n_outliers_dropped": 0,
+      "n_from_description": 0
+    },
+    "skills": {
+      "n_postings_with_skills": 86,
+      "top": [
+        {
+          "name": "Java",
+          "postings": 7,
+          "share": 0.08
+        },
+        {
+          "name": "Python",
+          "postings": 7,
+          "share": 0.08
+        },
+        {
+          "name": "C++",
+          "postings": 6,
+          "share": 0.07
+        },
+        {
+          "name": "SQL",
+          "postings": 4,
+          "share": 0.05
+        },
+        {
+          "name": "CI/CD",
+          "postings": 3,
+          "share": 0.03
+        },
+        {
+          "name": "Databricks",
+          "postings": 3,
+          "share": 0.03
+        },
+        {
+          "name": "AWS",
+          "postings": 2,
+          "share": 0.02
+        },
+        {
+          "name": "React",
+          "postings": 2,
+          "share": 0.02
+        },
+        {
+          "name": "Linux",
+          "postings": 1,
+          "share": 0.01
+        },
+        {
+          "name": "Azure",
+          "postings": 1,
+          "share": 0.01
+        },
+        {
+          "name": "Spark",
+          "postings": 1,
+          "share": 0.01
+        },
+        {
+          "name": ".NET",
+          "postings": 1,
+          "share": 0.01
+        },
+        {
+          "name": "REST",
+          "postings": 1,
+          "share": 0.01
+        },
+        {
+          "name": "C#",
+          "postings": 1,
+          "share": 0.01
+        },
+        {
+          "name": "TypeScript",
+          "postings": 1,
+          "share": 0.01
+        }
+      ]
+    }
+  },
+  "run_notes": {
+    "questions_and_answers": [
+      {
+        "question": "Which specific job title should I search for?",
+        "answer": "Software Engineer"
+      },
+      {
+        "question": "Which city or metro area should I use?",
+        "answer": "Houston, TX"
+      }
+    ],
+    "postings_fetched": 95,
+    "postings_analysed": 86,
+    "duplicates_removed": 5,
+    "search_attempts": 1,
+    "search_log": [],
+    "assumptions": [
+      "Adzuna search using title words and a fixed skill dictionary. No LLM used."
+    ],
+    "warnings": [
+      "2 pay figure(s) looked hourly or monthly and were converted to annual."
+    ]
+  }
+}
