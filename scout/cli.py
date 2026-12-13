@@ -17,9 +17,15 @@ def main(argv=None):
     ap.add_argument("--answer", action="append", default=[],
                     help="pre-supplied answers, used in order (repeatable); prompts if they run out")
     ap.add_argument("--out", help="directory to write brief.json, brief.md and questions.json")
-    ap.add_argument("--rules", action="store_true", help="Use live job data without a model")
+    modes = ap.add_mutually_exclusive_group()
+    modes.add_argument("--local", action="store_true", help="Run Qwen on llama.cpp")
+    modes.add_argument("--rules", action="store_true", help="Use live job data without a model")
     a = ap.parse_args(argv)
 
+    if a.local:
+        from .local import ready
+        if not ready():
+            ap.error("Qwen is unavailable. Start the server with python -m scripts.local_server")
     role, location = a.role, a.location
     if a.request and not (role and location):
         role, _, location = a.request.rpartition(",")
@@ -29,7 +35,7 @@ def main(argv=None):
                         work_mode=a.work_mode, currency=a.currency)
 
     session = ScoutSession()
-    step = session.start(req, Settings(rules_only=a.rules, require_plan_approval=a.approve_plan, target_postings=a.target))
+    step = session.start(req, Settings(local_llm=a.local, rules_only=a.rules, require_plan_approval=a.approve_plan, target_postings=a.target))
     answers = list(a.answer)
     asked = []
     while step.kind != "done":

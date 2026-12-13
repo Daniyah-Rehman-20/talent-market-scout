@@ -59,7 +59,13 @@ def compute_stats(postings: list[Posting], results: list[BatchResult], plan: Sea
         demand.median_age_days = round(ages[len(ages) // 2], 1)
         demand.share_last_7d = round(sum(a <= 7 for a in ages) / len(ages), 2)
         demand.share_last_30d = round(sum(a <= 30 for a in ages) / len(ages), 2)
-    employers = Counter(p.company for p in rel if p.company)
+    names = {}
+    employers = Counter()
+    for p in rel:
+        key = "".join(p.company.casefold().split()) if p.company else ""
+        if key:
+            names.setdefault(key, p.company)
+            employers[names[key]] += 1
     demand.top_employers = [EmployerCount(name=k, postings=v) for k, v in employers.most_common(5)]
 
     # --- pay ---

@@ -6,9 +6,9 @@ from . import nodes
 from .state import ScoutState
 
 
-def build_graph(checkpointer=None, *, rules_only=False):
-    from . import rules
-    engine = rules if rules_only else nodes
+def build_graph(checkpointer=None, *, rules_only=False, local_llm=False):
+    from . import local, rules
+    engine = local if local_llm else rules if rules_only else nodes
     g = StateGraph(ScoutState)
     for name in ("intake", "assess_request", "ask_user", "plan_search", "review_plan", "fetch_agent",
                  "run_tools", "assess_postings", "broaden_search", "aggregate", "write_brief"):

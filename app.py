@@ -3,7 +3,7 @@ It handles both pauses: the clarifying questions and the optional plan review.""
 import json
 import os
 
-from scout import config
+from scout import config, local
 
 import streamlit as st
 
@@ -18,6 +18,17 @@ ss = st.session_state
 ss.setdefault("session", None)
 ss.setdefault("step", None)
 
+def advance(action, *args):
+    try:
+        return action(*args)
+    except Exception as exc:
+        ss.session = ss.step = None
+        st.error(f"Search interrupted ({type(exc).__name__}). Check the model server and try again.")
+        if st.button("Return to search"):
+            st.rerun()
+        st.stop()
+
+
 if ss.session is None:
     def example(role, location):
         ss.role, ss.location = role, location
@@ -28,17 +39,23 @@ if ss.session is None:
     provider = config.MODEL.partition(":")[0]
     key = {"anthropic": "ANTHROPIC_API_KEY", "openai": "OPENAI_API_KEY",
            "google_genai": "GOOGLE_API_KEY"}.get(provider)
-    if key and not os.getenv(key, "").strip():
-        rules = True
-        st.info("Rules mode is active. Live Adzuna search works without a model key.")
-    else:
-        rules = st.radio("Analysis", ["Rules · no model key", "LLM · configured provider"],
-                         horizontal=True).startswith("Rules")
+    modes = ["Local Qwen3"] if local.ready() else []
+    if not key or os.getenv(key, "").strip():
+        modes.append("Configured provider")
+    modes.append("Rules only")
+    mode = st.radio("Analysis", modes, horizontal=True)
+    rules = mode == "Rules only"
+    use_local = mode == "Local Qwen3"
+    if use_local:
+        st.caption("Qwen runs on this computer. A live search can take a few minutes.")
+    elif len(modes) == 1:
+        st.info("No model connected. Run the local server to enable Qwen.")
     with st.form("request"):
         role = st.text_input("Role", key="role")
         location = st.text_input("Location", key="location")
         c1, c2 = st.columns(2)
-        seniority = c1.text_input("Seniority (LLM only)", disabled=rules)
+        seniority = c1.text_input("Seniority (optional)", disabled=rules)
+        work_mode = st.selectbox("Work mode", ["Any", "Remote", "On-site", "Hybrid"], disabled=rules)
         currency = c2.text_input("Currency (optional)", placeholder="INR")
         approve = st.checkbox("Let me review the search plan before fetching")
         go = st.form_submit_button("Start", type="primary")
@@ -46,9 +63,9 @@ if ss.session is None:
         st.warning("Enter both a role and a location.")
     elif go:
         ss.session = ScoutSession()
-        req = HiringRequest(role=role, location=location, seniority=seniority or None, currency=currency or None)
-        with st.spinner("Working..."):
-            ss.step = ss.session.start(req, Settings(require_plan_approval=approve, rules_only=rules))
+        req = HiringRequest(role=role, location=location, seniority=seniority or None, work_mode=None if work_mode == "Any" else work_mode, currency=currency or None)
+        with st.spinner("Checking the request and searching Adzuna..."):
+            ss.step = advance(ss.session.start, req, Settings(require_plan_approval=approve, rules_only=rules, local_llm=use_local))
         st.rerun()
 else:
     step = ss.step
@@ -61,12 +78,7 @@ else:
             st.warning("Please answer each question.")
         elif sent:
             with st.spinner("Resuming..."):
-                try:
-                    ss.step = ss.session.resume(answers)
-                except ValueError:
-                    ss.session = ss.step = None
-                    st.error("Please start again with a supported country code.")
-                    st.stop()
+                ss.step = advance(ss.session.resume, answers)
             st.rerun()
     elif step.kind == "plan_review":
         st.subheader("Review the search plan")
@@ -79,7 +91,7 @@ else:
                 st.error("Edits are not valid JSON.")
                 st.stop()
             with st.spinner("Fetching and analysing..."):
-                ss.step = ss.session.resume(value)
+                ss.step = advance(ss.session.resume, value)
             st.rerun()
     else:
         stats = step.brief.stats
@@ -103,9 +115,9 @@ else:
         st.markdown(step.markdown)
         st.download_button("Download questions.json", json.dumps(
             [q.model_dump() for q in step.brief.run_notes.questions_and_answers], indent=2),
-            "questions.json")
-        st.download_button("Download brief.json", step.brief.model_dump_json(indent=2), "brief.json")
-        st.download_button("Download brief.md", step.markdown, "brief.md")
+            "questions.json", on_click="ignore")
+        st.download_button("Download brief.json", step.brief.model_dump_json(indent=2), "brief.json", on_click="ignore")
+        st.download_button("Download brief.md", step.markdown, "brief.md", on_click="ignore")
     if st.button("Start over"):
         ss.session = ss.step = None
         st.rerun()

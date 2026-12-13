@@ -24,7 +24,8 @@ class ScoutSession:
 
     def start(self, request: HiringRequest, settings: Optional[Settings] = None) -> Step:
         if self.graph is None:
-            self.graph = build_graph(rules_only=bool(settings and settings.rules_only))
+            self.graph = build_graph(rules_only=bool(settings and settings.rules_only),
+                                     local_llm=bool(settings and settings.local_llm))
         return self._advance({"request": request, "settings": settings or Settings()})
 
     def resume(self, value: Any) -> Step:

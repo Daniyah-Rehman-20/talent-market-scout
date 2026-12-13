@@ -134,6 +134,8 @@ def review_plan(state: ScoutState) -> dict:
                    if k in {"title_variants", "where", "max_days_old", "target_postings"}}
         try:
             edited = SearchPlan.model_validate({**plan.model_dump(), **allowed})
+            if not edited.title_variants or any(not t.strip() for t in edited.title_variants):
+                raise ValueError("At least one title is required")
             return {"plan": edited, "search_log": [f"User edited the plan: {sorted(allowed)}"]}
         except Exception:
             return {"warnings": ["Plan edits were invalid and ignored."]}
@@ -229,6 +231,8 @@ def route_enough(state: ScoutState):
     if state["relevant_count"] < plan.min_relevant and state.get("broaden_count", 0) < config.MAX_BROADEN:
         return "broaden_search"
     batches = analysis.make_batches(state.get("postings", []), plan)
+    if state["settings"].local_llm:
+        batches = [b[i:i+20] for b in batches for i in range(0, len(b), 20)]
     if not batches:
         return "aggregate"
     return [Send("analyse_batch", {"batch": b, "batch_index": i, "request": state["request"]})
@@ -358,8 +362,13 @@ def write_brief(state: ScoutState) -> dict:
                    "clarifications": [q.model_dump() for q in state.get("clarifications", [])],
                    "assumptions": notes.assumptions, "stats": stats.model_dump()}
         try:
-            from . import rules
-            draft = rules.draft(state) if state["settings"].rules_only else llm.structured(BriefDraft, [SystemMessage(prompts.BRIEF),
+            from . import local, rules
+            if state["settings"].local_llm:
+                draft = local.draft(state)
+            elif state["settings"].rules_only:
+                draft = rules.draft(state)
+            else:
+                draft = llm.structured(BriefDraft, [SystemMessage(prompts.BRIEF),
                                                 HumanMessage(json.dumps(payload, default=str))])
         except llm.LLMFailure as exc:
             notes.warnings.append(f"Brief writer failed; template brief used and outlook is a placeholder ({exc}).")

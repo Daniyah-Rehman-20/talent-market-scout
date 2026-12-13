@@ -4,7 +4,6 @@ langchain-anthropic>=1.0
 pydantic>=2.7
 requests>=2.31
 python-dotenv>=1.0
-streamlit>=1.35
+streamlit>=1.50
 pytest>=8.0
-# Using OpenAI or Gemini instead? Add langchain-openai or langchain-google-genai
-# and set SCOUT_MODEL, for example openai:gpt-4.1 or google_genai:gemini-2.5-pro.
+langchain-openai>=1.0
