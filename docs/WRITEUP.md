@@ -1,19 +1,23 @@
-# What I learned from the two searches
+# What I learned from two hiring searches
 
-I started with a question I would ask before sharing a salary range with a client. How many ads actually gave me a number I could use?
-
-For **Data Analyst in Bangalore**, the answer was six. The search returned 100 ads. After removing one duplicate, 62 titles matched. The median annual pay was INR 1,275,000, but six salaries are too few for me to quote that as the going rate across Bangalore. I would ask about seniority and budget first.
-
-**Engineer in Texas** raised a different problem. A search across disciplines and cities would mix jobs that have little in common. The app asked for a specific title and a city. I used Software Engineer and Houston, TX. That left 86 matches from 95 unique ads. Ten had usable pay, including two figures the code converted to annual amounts. I would check those two against the original listings before relying on the range.
+The first number I checked in the Bangalore report was five. Out of 98 unique ads, 62 titles matched Data Analyst, but only five had usable pay. The median was INR 1,450,000 a year. I would ask about seniority and budget before using that figure in a client conversation.
 
 ## How the search works
 
-I used a LangGraph state graph so the command line and the web app follow the same steps. The state holds the current request, answers, search plan, postings and results. A revised plan replaces the old one. Each analysis worker adds its results to a list so another worker cannot overwrite them.
+The CLI and Streamlit app share a LangGraph graph. The state keeps the request, answers, search plan, postings and batch results together. A revised plan replaces the previous one. Batch results accumulate so that one worker cannot overwrite another.
 
-When the request needs clarification, the graph pauses at `interrupt()` before fetching jobs. The session keeps its thread ID and sends the answers back with `Command(resume=...)`. The graph checks the revised request again. The checkpoint lives in memory, so restarting the server loses a paused search.
+I ran Qwen3-0.6B locally through llama.cpp. It helped classify the request, selected a search window and called the Adzuna tool through LangChain. In an early test the model left out Bangalore. The tool now takes the location from the reviewed plan and checks the proposed title against the allowed titles.
 
-The two saved runs used live Adzuna data and the rules option. That path checks title words and looks for known skills in each ad. The separate LLM path uses structured responses for planning, extraction and writing. I tested its routing with stand-ins. I have yet to check the quality of its decisions with a live model.
+The graph can widen a thin search twice. It sends groups of up to 20 matching ads to Qwen to identify skills. Python checks the terms against the text, adds dictionary matches and counts each skill once per ad. Qwen picks the outlook and the issue to highlight. Python fills the brief with the computed figures.
 
-## What I would change
+## Where the user steps in
 
-The Houston report lists “JPMorgan Chase” eight times and “JPMorganChase” seven times as separate employers. I would start by reviewing name variants before ranking employers. I would also read a small sample of full ads and compare them with the snippets. SQL appeared in only six Bangalore matches. I cannot tell from that count alone how often the missing part of an ad mentioned SQL.
+Bangalore went straight through. For Engineer in Texas, the graph asked for a job title and a city. I entered Software Engineer and Houston, TX. The graph paused with `interrupt()` before fetching any ads. The same thread resumed with `Command(resume=...)`, keeping both answers. The Houston search found 85 matches in 94 unique ads. Ten had usable pay, including two amounts converted to annual figures.
+
+## What I would check next
+
+The first extraction treated “Data Analyst” as a skill. I added a filter for titles and employer names. Even after that change, “Healthcare” appeared as a skill in Bangalore. I would label a set of ads by hand to separate industries, qualifications and actual skills.
+
+I use Low confidence below 10 observations because a few ads can move the result substantially. At 10 I allow Medium. High requires 30 observations, with a downgrade for coverage below 70% or a salary interquartile range above 60% of the median. These are working thresholds. A skill label reflects the size of the sample examined, not how many ads mention that skill.
+
+The outlook uses hiring demand. I would want applicant data before estimating time to hire. I would also move checkpoints to persistent storage so an interrupted search can survive a restart.

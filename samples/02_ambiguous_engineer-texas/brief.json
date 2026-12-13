@@ -2,13 +2,13 @@
   "role": "Software Engineer",
   "location": "Houston, TX",
   "status": "complete",
-  "summary": "Adzuna returned 86 title matches for Software Engineer in Houston, TX.",
+  "summary": "Adzuna returned 85 title matches for Software Engineer in Houston, TX. Only 10 ads had usable pay, so confirm the budget before quoting a range.",
   "insights": [
     {
-      "statement": "86 of 95 unique ads matched the title words.",
+      "statement": "85 of 94 unique ads matched the title words.",
       "dimension": "demand",
       "confidence": "High",
-      "n_postings": 86
+      "n_postings": 85
     },
     {
       "statement": "10 ads had usable pay. Check seniority before using the middle half as a range.",
@@ -17,10 +17,10 @@
       "n_postings": 10
     },
     {
-      "statement": "Java appeared in 7 matching ads.",
+      "statement": "Java appeared in 8 matching ads.",
       "dimension": "skills",
       "confidence": "High",
-      "n_postings": 86
+      "n_postings": 85
     }
   ],
   "recommendations": {
@@ -36,41 +36,41 @@
       "Java",
       "Python",
       "C++",
-      "SQL",
-      "CI/CD"
+      "AI",
+      "SQL"
     ]
   },
   "outlook": "Competitive",
-  "outlook_reason": "Using 15 competing listings as a rough threshold. 42% of dated matches were posted in the past week. Applicant supply is unknown.",
+  "outlook_reason": "42% of dated matches were posted in the past week across a sample of 85 matches. Applicant supply is unknown.",
   "stats": {
-    "n_fetched": 95,
-    "n_relevant": 86,
-    "n_analysed": 86,
+    "n_fetched": 94,
+    "n_relevant": 85,
+    "n_analysed": 85,
     "analysis_coverage": 1.0,
     "demand": {
-      "median_age_days": 10.3,
+      "median_age_days": 9.9,
       "share_last_7d": 0.42,
-      "share_last_30d": 0.97,
+      "share_last_30d": 1.0,
       "top_employers": [
+        {
+          "name": "JPMorganChase",
+          "postings": 14
+        },
         {
           "name": "Elastic",
           "postings": 12
         },
         {
-          "name": "JPMorgan Chase",
-          "postings": 8
-        },
-        {
-          "name": "JPMorganChase",
-          "postings": 7
-        },
-        {
           "name": "Deloitte",
-          "postings": 5
+          "postings": 6
         },
         {
           "name": "Actalent",
-          "postings": 4
+          "postings": 5
+        },
+        {
+          "name": "JPMorgan Chase Bank, N.A.",
+          "postings": 5
         }
       ]
     },
@@ -87,12 +87,12 @@
       "n_from_description": 0
     },
     "skills": {
-      "n_postings_with_skills": 86,
+      "n_postings_with_skills": 85,
       "top": [
         {
           "name": "Java",
-          "postings": 7,
-          "share": 0.08
+          "postings": 8,
+          "share": 0.09
         },
         {
           "name": "Python",
@@ -105,19 +105,44 @@
           "share": 0.07
         },
         {
+          "name": "AI",
+          "postings": 6,
+          "share": 0.07
+        },
+        {
           "name": "SQL",
           "postings": 4,
           "share": 0.05
         },
         {
-          "name": "CI/CD",
+          "name": "Embedded",
           "postings": 3,
-          "share": 0.03
+          "share": 0.04
         },
         {
           "name": "Databricks",
           "postings": 3,
-          "share": 0.03
+          "share": 0.04
+        },
+        {
+          "name": "AI/ML",
+          "postings": 3,
+          "share": 0.04
+        },
+        {
+          "name": "Software Development",
+          "postings": 2,
+          "share": 0.02
+        },
+        {
+          "name": "CI/CD",
+          "postings": 2,
+          "share": 0.02
+        },
+        {
+          "name": "C/C++",
+          "postings": 2,
+          "share": 0.02
         },
         {
           "name": "AWS",
@@ -130,39 +155,14 @@
           "share": 0.02
         },
         {
-          "name": "Linux",
-          "postings": 1,
-          "share": 0.01
+          "name": "Software Architect",
+          "postings": 2,
+          "share": 0.02
         },
         {
-          "name": "Azure",
-          "postings": 1,
-          "share": 0.01
-        },
-        {
-          "name": "Spark",
-          "postings": 1,
-          "share": 0.01
-        },
-        {
-          "name": ".NET",
-          "postings": 1,
-          "share": 0.01
-        },
-        {
-          "name": "REST",
-          "postings": 1,
-          "share": 0.01
-        },
-        {
-          "name": "C#",
-          "postings": 1,
-          "share": 0.01
-        },
-        {
-          "name": "TypeScript",
-          "postings": 1,
-          "share": 0.01
+          "name": "Java/Python",
+          "postings": 2,
+          "share": 0.02
         }
       ]
     }
@@ -178,13 +178,17 @@
         "answer": "Houston, TX"
       }
     ],
-    "postings_fetched": 95,
-    "postings_analysed": 86,
-    "duplicates_removed": 5,
+    "postings_fetched": 94,
+    "postings_analysed": 85,
+    "duplicates_removed": 6,
     "search_attempts": 1,
-    "search_log": [],
+    "search_log": [
+      "Qwen planned a 30-day search in Houston, TX.",
+      "Qwen called search_jobs for Software Engineer, Houston, TX, page 1.",
+      "Qwen called search_jobs for Software Engineer, Houston, TX, page 2."
+    ],
     "assumptions": [
-      "Adzuna search using title words and a fixed skill dictionary. No LLM used."
+      "Local Qwen3-0.6B with llama.cpp. Title matching filters the ads. Skills require literal evidence in the available text."
     ],
     "warnings": [
       "2 pay figure(s) looked hourly or monthly and were converted to annual."

@@ -1,10 +1,10 @@
 # Walkthrough
 
-[Download the narrated screen recording](https://github.com/Daniyah-Rehman-20/talent-market-scout/releases/download/live-v1/Scout-live.mp4)
+[Download the 2 minute 28 second walkthrough](https://github.com/Daniyah-Rehman-20/talent-market-scout/releases/download/qwen-v1/Scout-Qwen.mp4)
 
-The recording uses a computer-generated voice and live Adzuna searches in rules mode.
+The video shows both live Streamlit searches and the code behind them. Processing waits are shortened. Narration is computer-generated.
 
-- 0:00 — Select the Bangalore example and inspect salary coverage.
-- 0:36 — Start a Texas search, answer the two questions and inspect Houston employers.
-- 1:10 — Follow the graph, interrupt and resume code.
-- 2:00 — Check salary handling and the scope of the tests.
+- Choose Local Qwen3 and run the Bangalore example. Check how many ads actually support the salary range.
+- Start over with Engineer in Texas. Enter Software Engineer and Houston, TX and review the exported answers.
+- Follow the conditional edges in scout/graph.py and the interrupt in scout/nodes.py.
+- Inspect tool binding, batch extraction and the outlook in scout/local.py. Finish with the offline test results.

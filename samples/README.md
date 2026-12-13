@@ -1,8 +1,10 @@
-# Sample runs
+# Live sample runs
 
-The first two folders contain live Adzuna results generated with the CLI rules option. Open brief.md to read the result, brief.json for the underlying statistics and questions.json for the conversation.
+These files were downloaded from the Streamlit UI on 13 December 2026 using local Qwen3-0.6B and live Adzuna data.
 
-* [Bangalore](01_clear_data-analyst-bangalore/brief.md) went straight through.
-* [Texas](02_ambiguous_engineer-texas/brief.md) paused for [two answers](02_ambiguous_engineer-texas/questions.json).
+| Request | Brief | Structured results | Clarifications |
+| --- | --- | --- | --- |
+| Data Analyst, Bangalore | [Markdown](01_clear_data-analyst-bangalore/brief.md) | [JSON](01_clear_data-analyst-bangalore/brief.json) | [No questions](01_clear_data-analyst-bangalore/questions.json) |
+| Engineer, Texas | [Markdown](02_ambiguous_engineer-texas/brief.md) | [JSON](02_ambiguous_engineer-texas/brief.json) | [Two answers](02_ambiguous_engineer-texas/questions.json) |
 
-The offline directory contains separate synthetic test fixtures. To reproduce the live searches without overwriting these snapshots, use the commands in the [README](../README.md).
+Run `python -m scripts.run_samples` to repeat both searches under runs/. The offline directory holds synthetic test fixtures from earlier development.
